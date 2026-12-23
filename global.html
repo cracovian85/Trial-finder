@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UWztCj52bSw7IfCGuTz7ctsBkwduNw6zmvADQfY7OQk='; style-src 'sha256-yJbebLrDQHEaFELg/BUatcoV60CDSsPYqsYeY2vj8uI='; font-src data:; connect-src https://clinicaltrials.gov; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uunqG0XbPBeIitUNoPNbMlQbmp6NeRObK1PV+vgFFp8='; style-src 'sha256-yJbebLrDQHEaFELg/BUatcoV60CDSsPYqsYeY2vj8uI='; font-src data:; connect-src https://clinicaltrials.gov; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lung Cancer Trial Finder · Worldwide</title>
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 44px;font
   <div id="results" aria-live="polite"></div>
   <nav class="pager" id="pager"></nav>
 </main>
-<footer><div class="wrap"><p><b data-t="foot"></b></p><p data-t="upd"></p><p data-t="auto"></p><p data-t="coi"></p><p>Data: <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>, U.S. National Library of Medicine</p><p><a href="https://github.com/cracovian85/Trial-finder/issues" target="_blank" rel="noopener" data-t="fb"></a>. <span data-t="fbW"></span></p><p>© 2026 Jeong Uk Lim, MD PhD. Version 2026-12-23</p></div></footer>
+<footer><div class="wrap"><p><b data-t="foot"></b></p><p data-t="upd"></p><p data-t="auto"></p><p data-t="coi"></p><p>Data: <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>, U.S. National Library of Medicine</p><p><a href="https://github.com/cracovian85/Trial-finder/issues" target="_blank" rel="noopener" data-t="fb"></a>. <span data-t="fbW"></span></p><p>© 2026 Jeong Uk Lim, MD PhD. Version 2026-12-23.2</p></div></footer>
 <script>
 /* 순서: 한국어, English, 日本語, 简体中文, Français, Deutsch */
 var LANGS=['ko','en','ja','zh','fr','de'];
@@ -407,7 +407,7 @@ loose:'La ubicación solo se pudo buscar de forma aproximada. Compruebe el estad
 /* ═══ 판정 로직 (DOM 없이 동작) ═══ */
 function sentences(t){
   return String(t||'').replace(/\r/g,'').replace(/\b(e\.g|i\.e|vs|approx|Dr)\./gi,'$1')
-    .split(/\n+|;|\.(?=\s|$)/).map(function(x){return x.replace(/^[\s*•\-\d.)(]+/,'').trim();}).filter(Boolean);
+    .split(/\n+|;|\.(?=\s|$)|\s(?=\d{1,2}\)\s)/).map(function(x){return x.replace(/^[\s*•\-\d.)(]+/,'').trim();}).filter(Boolean);
 }
 /* 선정·제외 기준을 나눈다 */
 function splitElig(e){
@@ -440,7 +440,7 @@ function detectBrain(elig){
   if(r.excluded)return 'excluded';
   return 'unknown';
 }
-var RE_1L=/first[- ]?line|1st[- ]?line|\b1L\b|front[- ]?line|(treatment|therapy|chemo(therapy)?|tki)[- ]na[iï]ve|previously untreated|untreated(?= (or|and) (previously|prior|pre-?)\s?-?treated)|untreated\b(?=[^.]{0,40}(nsclc|sclc|lung|advanced|metastatic|locally|stage|extensive))|(no|not (have )?(received|had)( any)?|without) (prior|previous)( [\w-]+){0,2} (systemic|anti-?cancer|chemotherapy|treatment|therapy)( [\w-]+){0,2}|1차\s?(치료|요법|항암|표준)/gi;
+var RE_1L=/\b(as |for )(an )?initial (systemic )?(treatment|therapy)|first[- ]?line|1st[- ]?line|\b1L\b|front[- ]?line|(treatment|therapy|chemo(therapy)?|tki)[- ]na[iï]ve|previously untreated|untreated(?= (or|and) (previously|prior|pre-?)\s?-?treated)|untreated\b(?=[^.]{0,40}(nsclc|sclc|lung|advanced|metastatic|locally|stage|extensive))|(no|not (have )?(received|had)( any)?|without) (prior|previous)( [\w-]+){0,2} (systemic|anti-?cancer|chemotherapy|treatment|therapy)( [\w-]+){0,2}|1차\s?(치료|요법|항암|표준)/gi;
 var RE_2L=/second[- ]?line|2nd[- ]?line|\b2L\b|third[- ]?line|\b3L\b|later[- ]line|previously treated(?!\s+(brain|cns|central))|pre-?treated|refractory|(progress\w*|relaps\w*|recurr\w*)[^.]{0,30}\b(on|after|following|during|despite|to)\b[^.]{0,50}(therapy|treatment|chemo\w*|platinum|inhibitor|regimen|\btkis?\b|immunotherapy|\w+(nib|mab|tecan)\b)|\b(after|following|with)\b[^.;]{0,45}\b(tkis?|inhibitors?|therapy|platinum|chemotherapy|immunotherapy|\w+nib|\w+mab)[- ](progression|failure|resistance)|\bfailure of\b|platinum[- ](resistant|refractory|pretreated)|\b(prior|previous) [^.;]{0,40}\b(chemotherapy|platinum|therapy|treatment)\b[^.;]{0,15}\bwith (disease )?(progression|relapse)|(received|after|following|failed|failure of)[^.]{0,30}\b(prior|previous|one|two|1|2)\b[^.]{0,30}(line|therap|regimen|treatment)|\b(one|two|1|2) (prior|previous) (line|regimen|therap|systemic|platinum|chemo)|\brelapsed (\/|or |and )?(refractory |small|sclc|extensive)|at least (one|two|1|2) (prior|previous|line)|[≥>]\s?(or equal to )?[12] (prior|previous|line)|(2|3|이|삼)차\s?(이상|치료|요법|항암)|이전 (치료|항암)[^.]{0,20}(실패|진행|재발)|불응성/i;
 var RE_ADJ=/\badjuvant\b|\bneo-?adjuvant\b|peri-?operative|(following|after) (complete |curative |surgical |tumou?r )*resection|\b(completely |surgically )?resected\b|수술\s?(전|후|전후)\s?보조|보조\s?(항암)?요법/i;
 function lineOf(txt){
@@ -595,7 +595,7 @@ function cmFit(elig,k){
   var re=COMO.filter(function(c){return c[0]===k;})[0][1],s=splitElig(elig),hit=null;
   sentences(s.exc).forEach(function(x){
     if(!cmHit(k,re,x))return;
-    var h=RE_CMQ.test(x)?'check':'hard';
+    var h=RE_CMQ.test(x)||(k==='ild'&&/radiation|immune|checkpoint/i.test(x)&&!/interstitial|\bild\b|fibrosis/i.test(x))?'check':'hard';   /* 방사선·면역 폐렴증만 적힌 문장은 ILD 전체 제외가 아니다 */
     if(!hit||(hit.s==='check'&&h==='hard'))hit={s:h,q:cleanQ(x)};});
   if(!hit)sentences(s.inc).forEach(function(x){
     if(hit||!cmHit(k,re,x))return;
@@ -619,7 +619,10 @@ var CHIPS={},CM={},ME={},ALL=null,VIEW=[],INFO={},RUN=0,CTRL=null,SITES={};
 var CTG='https://clinicaltrials.gov/api/v2/studies';   /* v2 API: 인증키 없이 공개 */
 var LOC={ko:'ko-KR',en:'en-GB',ja:'ja-JP',zh:'zh-CN',fr:'fr-FR',de:'de-DE',es:'es-ES'};
 var $=function(id){return document.getElementById(id);};
-function T(k,v){var a=I18N[k],s=a?(a[LANGS.indexOf(LANG)]||a[1]):k;if(v)for(var p in v)s=s.split('{'+p+'}').join(v[p]);return s;}
+function T(k,v){var a=I18N[k],s=a?(a[LANGS.indexOf(LANG)]||a[1]):k;if(v)for(var p in v)s=s.split('{'+p+'}').join(v[p]);
+  if(v&&LANG==='en')s=s.replace(/(^|[^\d,.])1 (sites|contacts|trials|countries)\b/g,function(_,a,w){return a+'1 '+(w==='countries'?'country':w.slice(0,-1));});return s;}
+var FULL={'HER2 overexpr':'HER2 overexpression','MET overexpr/amp':'MET overexpression / amplification'};
+function full(x){return String(x).replace(/HER2 overexpr\b(?!ession)|MET overexpr\/amp/g,function(m){return FULL[m];});}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function num(n){return Number(n).toLocaleString(LOC[LANG]);}
 function lab(s){return s.replace(/@(\w+)/g,function(_,k){return T(k);});}
@@ -685,12 +688,17 @@ var BASEF=['identificationModule.nctId','identificationModule.briefTitle','ident
 function fields(a){return a.map(function(x){return 'protocolSection.'+x;}).join('|');}
 function query(){
   var me=MODE==='me';
-  return {ct:CT,me:me,terms:me?[]:Object.keys(CHIPS).map(chipOf).filter(Boolean),kw:me?'':$('kw').value.trim(),status:me?'RECRUITING':$('statusSel').value,cc:$('ctry').value,inst:instQuery()};
+  return {ct:CT,me:me,drug:MODE==='drug',terms:me?[]:Object.keys(CHIPS).map(chipOf).filter(Boolean),kw:me?'':$('kw').value.trim(),status:me?'RECRUITING':$('statusSel').value,cc:$('ctry').value,inst:instQuery()};
 }
 function params(q,loose){
-  var p={'query.cond':q.ct==='sclc'?'"Small Cell Lung Cancer"':'"Non-Small Cell Lung Cancer"','filter.overallStatus':q.status,countTotal:'true',format:'json',pageSize:200};
-  if(q.terms.length)p['query.intr']=q.terms.map(function(c){return '('+c[2]+')';}).join(' AND ');
-  if(q.kw)p['query.term']=q.kw;
+  /* 조건을 골랐을 때는 병명이 '폐암'으로만 등록된 시험까지 넓게 받고, 암종은 inTab()에서 가린다 */
+  var wide=q.terms.length||q.kw,main=q.ct==='sclc'?'"Small Cell Lung Cancer"':'"Non-Small Cell Lung Cancer"';
+  var p={'query.cond':wide?main+' OR "Lung Cancer"'+(q.ct==='sclc'?'':' OR "Lung Adenocarcinoma"'):main,'filter.overallStatus':q.status,countTotal:'true',format:'json',pageSize:200};
+  /* 약물은 중재 항목에서, 변이는 제목·병명·키워드 등 전체에서 찾는다 */
+  var ex=q.terms.map(function(c){return '('+c[2]+')';}).join(' AND ');
+  if(ex&&q.drug)p['query.intr']=ex;
+  var tm=[ex&&!q.drug?ex:'',q.kw?(ex&&!q.drug?'('+q.kw+')':q.kw):''].filter(Boolean).join(' AND ');
+  if(tm)p['query.term']=tm;
   if(q.cc||q.inst){
     if(loose)p['query.locn']=[q.inst,q.cc?CN[q.cc]:''].filter(Boolean).join(' AND ');
     else{
@@ -743,7 +751,7 @@ function study(s,ct){
   return {id:id.nctId||'',title:title,sum:sum,status:st.overallStatus||'UNKNOWN',
     phases:(ds.phases||[]).filter(function(x){return x!=='NA';}).map(function(x){return x.replace('EARLY_PHASE1','Early Phase 1').replace(/^PHASE/,'Phase ');}).join(' / '),
     type:ds.studyType||'',n:(ds.enrollmentInfo||{}).count||0,start:(st.startDateStruct||{}).date||'',up:(st.lastUpdatePostDateStruct||{}).date||'',sponsor:((p.sponsorCollaboratorsModule||{}).leadSponsor||{}).name||'',
-    drugs:iv.filter(function(i){return /DRUG|BIOLOGICAL|COMBINATION/.test(i.type);}).map(function(i){return i.name;}).filter(Boolean),
+    drugs:iv.filter(function(i){return /DRUG|BIOLOGICAL|COMBINATION/.test(i.type);}).map(function(i){return i.name;}).filter(function(x,k,a){return x&&a.map(function(z){return (z||'').toLowerCase();}).indexOf(x.toLowerCase())===k;}),
     muts:detectMuts([tt,(cn.keywords||[]).join(' '),sum].join(' '),ct),line:detectLine(title+'. '+off,sum,elig),brain:detectBrain(elig),elig:elig,titleTxt:tt,url:'https://clinicaltrials.gov/study/'+encodeURIComponent(id.nctId||'')};
 }
 function siteInfo(cl){
@@ -826,7 +834,7 @@ function personHtml(c){
 function rowsHtml(t){
   var m=t.me;if(!m)return '';
   return '<div class="verdict v-'+(m.v||'none')+'">'+(m.v?'<b>'+esc(T('v_'+m.v))+'</b>':'')+'<ul>'+m.rows.map(function(r){
-    return '<li><span class="rk">'+esc(T(r.k))+'</span><span class="rs r-'+r.s+'">'+(r.s==='none'?'–':esc(T('r_'+r.s)))+'</span><span class="rd">'+(r.q?'<q lang="en">'+esc(r.q.length>260?r.q.slice(0,260)+'…':r.q)+'</q>':esc(r.d?lab(r.d):r.s==='ok'?'':T('notSt')))+'</span></li>';}).join('')+'</ul></div>';
+    return '<li><span class="rk">'+esc(T(r.k))+'</span><span class="rs r-'+r.s+'">'+(r.s==='none'?'–':esc(T('r_'+r.s)))+'</span><span class="rd">'+(r.q?'<q lang="en">'+esc(r.q.length>260?r.q.slice(0,260)+'…':r.q)+'</q>':esc(r.d?full(lab(r.d)):r.s==='ok'?'':T('notSt')))+'</span></li>';}).join('')+'</ul></div>';
 }
 function sitesHtml(t){
   var i=SITES[t.id],q=INFO.q,id=' id="s-'+esc(t.id)+'"';
@@ -851,7 +859,7 @@ function card(t){
   var tr='https://translate.google.com/?sl=en&tl='+(LANG==='zh'?'zh-CN':LANG)+'&op=translate&text='+encodeURIComponent((t.title+'\n\n'+t.sum).slice(0,1500));
   return '<article class="card"><div class="ctop"><div class="cid"><b>'+esc(t.id)+'</b>'+(t.phases?tag('tp',t.phases):'')+'</div>'+stPill(t.status)+'</div>'
     +'<h3 class="ctitle" lang="en">'+esc(t.title)+'</h3>'+rowsHtml(t)
-    +'<div class="tags">'+t.muts.slice(0,8).map(function(m){return tag('tm',m);}).join('')+t.drugs.slice(0,5).map(function(d){return tag('td',d);}).join('')
+    +'<div class="tags">'+t.muts.slice(0,8).map(function(m){return tag('tm',full(m));}).join('')+t.drugs.slice(0,5).map(function(d){return tag('td',d);}).join('')
     +(t.line!=='unknown'?tag('tline',T({'1L':'l1','2L':'l2',both:'lb',adj:'adj'}[t.line])):'')+(t.brain!=='unknown'?tag('tb-'+t.brain,T('t_'+t.brain)):'')+'</div>'
     +'<p class="cmeta">'+[esc(t.sponsor),I18N[t.type]?esc(T(t.type)):'',t.n?esc(T('target')+' '+num(t.n)):'',t.start?esc(T('started')+' '+t.start):'',t.up?esc(T('updated')+' '+t.up):''].filter(Boolean).join(' · ')+'</p>'
     +sitesHtml(t)+'<div class="links"><a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(T('orig'))+'</a>'+(LANG!=='en'?'<a href="'+esc(tr)+'" target="_blank" rel="noopener">'+esc(T('tr'))+'</a>':'')+'</div></article>';
